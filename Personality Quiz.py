@@ -1,7 +1,7 @@
 #grade suffixes
 def get_grade_suffix(grade):
   if 10 <= grade % 100 <= 20:
-      suffix = "th grade"
+      suffix = "th"
   else:
       suffix = {1: "st", 2: "nd", 3: "rd"}.get(grade % 10, "th")
   return suffix
