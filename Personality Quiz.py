@@ -6,54 +6,48 @@ def get_grade_suffix(grade):
       suffix = {1: "st", 2: "nd", 3: "rd"}.get(grade % 10, "th")
   return suffix
   
-#age suffixes
-def get_age_suffix(age):
-  suffix = " year old" if age == 1 else " years old"
-  return suffix
-
 #loop
 while True:
 
 #name
-  user_name = input("What is your name? ")
-  print("Hello " + user_name)
+  name = input("What is your name?: ")
+  print(f"Hello, {name}!")
 
 #loop
   while True:
       try:
 #age
-          user_age = int(input("How old are you? (integer) "))
-          print("Ah, you are " + str(user_age) + get_age_suffix(user_age))
-            
+          age = int(input("How old are you? (Number. Example: '15'): "))
+          f_age = " year old" if age == 1 else " years old"
           break
       except ValueError:
-          print("Invalid input. Please enter an integer (number).")
+          print("Invalid input. Please enter a number.")
 
 #loop
   while True:
       try:
 #grade
-          user_grade = int(input("What grade are you in? (integer)"))
-          suffix = get_grade_suffix(user_grade)
-          print("You are in " + str(user_grade) + suffix + " grade")
+          grade = int(input("What grade are you in? (Number. Example: '4' is 4th grade): "))
+          suffix = get_grade_suffix(grade)
+          print(f"You are in {grade}{suffix} grade.")
           break
       except ValueError:
-          print("Invalid input. Please enter an integer (number).")
+          print("Invalid input. Please enter a number.")
 
 #hobby
-  user_hobby = input("What is your hobby? ")
-  print("Your hobby is " + user_hobby)
+  hobby = input("What is your favorite hobby?: ")
+  print(f"Your favorite hobby is {hobby}.")
 
 #favorite color
-  user_fav_color = input("What`s your favorite color? ")
-  print("Your favorite color is " + user_fav_color)
+  fav_color = input("What is your favorite color?: ")
+  print(f"Your favorite color is {fav_color}.")
 
 #review
-  confirmation = input("So your name is " + user_name + ", you`re " + str(user_age) + get_age_suffix(user_age) + ", you`re in " + str(user_grade) + get_grade_suffix(user_grade) + " grade, your favorite color is " + user_fav_color + ", and your hobby is " + user_hobby + ". If this is correct, type 'yes', and if it's wrong, type 'no': ")
-
+  print(f"So your name is {name}, you're {age}{f_age}, and you are in {grade}{suffix} grade.")
+  print(f"Your favorite color is {fav_color} and your favorite hobby is {hobby}.")
+  confirmation = input("If this is correct, please type 'yes'. If this is wrong, please type 'no': ")
 #yes or no
   if confirmation.lower() == "yes":
-          print("Goodbye, have a nice day")
           break
   elif confirmation.lower() == "no":
           print("Restarting the program...")
